@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ayanggg ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+/* SURPRISE */
+#surprise {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  text-align: center;
+  padding: 30px;
+}
+#surprise h1 { font-size: 2.2em; }
+#surprise button {
+  margin-top: 20px;
+  padding: 15px 35px;
+  border-radius: 40px;
+  border: none;
+  background: #fff;
+  color: #ff4d6d;
+  font-size: 1em;
+}
+
+/* STORY */
+.story {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+/* PROGRESS */
+.progress {
+  display: flex;
+  gap: 5px;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 5;
+}
+.progress div {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,0.3);
+}
+.progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: white;
+}
+
+/* SLIDE */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 25px;
+}
+.slide.active { opacity: 1; }
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+/* CAPTION */
+.caption {
+  background: rgba(0,0,0,0.65);
+  padding: 18px 22px;
+  border-radius: 18px;
+  max-width: 92%;
+  font-size: 1em;
+  line-height: 1.6;
+  min-height: 60px;
+}
+
+/* TYPEWRITER CURSOR */
+.cursor {
+  display: inline-block;
+  width: 2px;
+  background: #fff;
+  animation: blink 1s infinite;
+  margin-left: 2px;
+}
+@keyframes blink {
+  0%,50% { opacity: 1; }
+  51%,100% { opacity: 0; }
+}
+
+/* ENDING */
+#ending {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 25px;
+  z-index: 998;
+}
+#ending h1 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+}
+#ending p {
+  background: rgba(0,0,0,0.4);
+  padding: 20px;
+  border-radius: 20px;
+  line-height: 1.6;
+  font-size: 0.95em;
+}
+
+/* TAP */
+.tap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 10;
+}
+.tap.left { left: 0; }
+.tap.right { right: 0; }
+
+/* HEART */
+.love {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: float 6s linear;
+}
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SURPRISE -->
+<div id="surprise">
+  <h1>🎁 Special Story Buat Kamuuu🎁</h1>
+  <p>Baca pelan-pelan yaa 🥺❤️</p>
+  <button onclick="startStory()">Start 💖</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- STORY -->
+<div class="story">
+
+  <div class="progress">
+    <div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div>
+    <div><span></span></div><div><span></span></div><div><span></span></div><div><span></span></div>
+  </div>
+
+  <div class="slide active"><img src="foto1.jpg"><div class="caption" data-text="Happy Birthday sayangku Rizki Ramdhan Wijaya 🎂❤️"></div></div>
+  <div class="slide"><img src="foto2.jpg"><div class="caption" data-text="Another year older, another year cooler 😎"></div></div>
+  <div class="slide"><img src="foto3.jpg"><div class="caption" data-text="Thank you for every laugh and smile 🤍"></div></div>
+  <div class="slide"><img src="foto4.jpg"><div class="caption" data-text="I love the way you are 🥺"></div></div>
+  <div class="slide"><img src="foto5.jpg"><div class="caption" data-text="You make my days brighter ✨"></div></div>
+  <div class="slide"><img src="foto6.jpg"><div class="caption" data-text="So proud of you, always 💕"></div></div>
+  <div class="slide"><img src="foto7.jpg"><div class="caption" data-text="Let’s grow together 🌱"></div></div>
+  <div class="slide"><img src="foto8.jpg"><div class="caption" data-text="Aku selalu di sini buat kamu ❤️"></div></div>
+
+  <div class="tap left" onclick="prevSlide()"></div>
+  <div class="tap right" onclick="nextSlide()"></div>
+</div>
+
+<!-- ENDING -->
+<div id="ending">
+  <h1>wopyuuuu &lt;3</h1>
+  <p id="endingText"></p>
+</div>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+const bars = document.querySelectorAll(".progress span");
+let timer;
+
+function typeWriter(el, text, speed = 35) {
+  el.innerHTML = "";
+  let i = 0;
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  el.appendChild(cursor);
+
+  const typing = setInterval(() => {
+    if (i < text.length) {
+      cursor.insertAdjacentText("beforebegin", text.charAt(i));
+      i++;
+    } else {
+      clearInterval(typing);
+      cursor.remove();
+    }
+  }, speed);
+}
+
+function startStory() {
+  document.getElementById("surprise").style.display = "none";
+  document.getElementById("music").play();
+  showSlide(0);
+  startProgress();
+  setInterval(createHeart, 900);
+}
+
+function showSlide(i) {
+  slides.forEach(s => s.classList.remove("active"));
+  bars.forEach(b => b.style.width = "0%");
+  slides[i].classList.add("active");
+
+  const caption = slides[i].querySelector(".caption");
+  typeWriter(caption, caption.dataset.text);
+}
+
+function startProgress() {
+  clearInterval(timer);
+  let width = 0;
+  timer = setInterval(() => {
+    width += 1;
+    bars[index].style.width = width + "%";
+    if (width >= 100) nextSlide();
+  }, 50);
+}
+
+function nextSlide() {
+  if (index === slides.length - 1) {
+    endStory();
+    return;
+  }
+  index++;
+  showSlide(index);
+  startProgress();
+}
+
+function prevSlide() {
+  if (index > 0) {
+    index--;
+    showSlide(index);
+    startProgress();
+  }
+}
+
+function endStory() {
+  clearInterval(timer);
+  document.getElementById("ending").style.display = "flex";
+
+  const endingText = `selamat menua yang hahahha, cieeee udah 27 tahun ekhemm wkoakowoka.....
+semoga di umur yang bentar lagi menginjak kepala tiga ini goals dan impian kamu bisa tercapai satu persatu yaaa dan juga selalu diberi kesehatan... Aamiinnnn.....
+mungkin menurut kamu Rizki yang sekarang bukan Rizki versi terbaik yang pernah rizki kecil impikan, tapi menurut aku kamuu terbaikk!!!!!
+kamu, aku mari terus mengupgrade diri menjadi lebih baik setiap harinya. semoga kita bisa terus bertumbuh bersama kedepannya yaaa 💖
+
+ditunggu traktir makan makannyaa!!! wkwkwkkw :P`;
+
+  typeWriter(document.getElementById("endingText"), endingText, 25);
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "love";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+</script>
+
+</body>
+</html>
